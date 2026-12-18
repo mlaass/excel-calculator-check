@@ -62,7 +62,7 @@ examples/solar-payback.xlsx: fits
 - Newer functions (`XLOOKUP`, `FILTER`, `LET`, `TEXTSPLIT`, …): doable, check by hand.
 - Any function not on the standard list in `check.js`.
 
-**Fits:** everything else. The standard list (about 170 functions) covers the maths, financial (`PMT`, `NPV`, `IRR`, `RATE`, …),
+**Fits:** everything else. The standard list (160 functions) covers the maths, financial (`PMT`, `NPV`, `IRR`, `RATE`, …),
 lookup, date, text and conditional functions that calculators use. The limits (3 and 5 sheets, 3,000 cells) are options:
 `check(wb, name, { maxSheets, hardMaxSheets, bigFormulaCount })`.
 
