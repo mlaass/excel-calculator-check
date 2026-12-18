@@ -1,0 +1,13 @@
+{
+  "name": "excel-calculator-check",
+  "version": "0.1.0",
+  "description": "Check whether an Excel workbook can run as a plain web calculator: functions used, VBA, external links, volatile and newer functions, size.",
+  "main": "check.js",
+  "bin": { "excel-calculator-check": "cli.js" },
+  "scripts": { "test": "node test/test.js" },
+  "keywords": ["excel", "xlsx", "calculator", "spreadsheet", "web calculator", "sheetjs"],
+  "license": "MIT",
+  "dependencies": {
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
+  }
+}
