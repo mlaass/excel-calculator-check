@@ -11,6 +11,13 @@ weekend of formulas, or is it an application?
 ## Use it
 
 ```sh
+npx excel-calculator-check path/to/calculator.xlsx          # human-readable
+npx excel-calculator-check path/to/calculator.xlsx --json   # for scripts
+```
+
+Or from a clone:
+
+```sh
 git clone https://github.com/mlaass/excel-calculator-check
 cd excel-calculator-check
 npm install

@@ -1,0 +1,27 @@
+name: Publish to npm
+# npm Trusted Publishing (OIDC): no npm token anywhere. Configured on npmjs.com →
+# excel-calculator-check → Settings → Trusted Publisher → GitHub Actions (mlaass / excel-calculator-check / publish.yml).
+# Release: bump "version" in package.json, commit, then push a tag v<version>.
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - run: npm install -g npm@latest   # Trusted Publishing needs npm >= 11.5.1
+      - run: test "v$(node -p 'require("./package.json").version')" = "$GITHUB_REF_NAME"
+      - run: npm install
+      - run: npm test
+      - run: npm publish --provenance --access public
